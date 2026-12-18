@@ -121,7 +121,7 @@
 <h1>Genius Square</h1>
 
 <div id="layout">
-  <div id="status"><strong>OHJE:</strong> Paina "Aloita alusta" aloittaaksesi! Napauta laudalla olevaa palaa poistaaksesi sen.</div>
+  <div id="status"></div>
 
   <div class="controls">
     <button class="btn" onclick="startNewRun()">🎲 Aloita alusta</button>
@@ -180,7 +180,7 @@ const LEVEL_NAMES = ['Starter', 'Junior', 'Expert', 'Master', 'Wizard'];
 const MIN_MOVES_PER_LEVEL = 9;               // 9 palaa = vähintään 9 sijoitusta per taso
 const MIN_MOVES_TOTAL = MIN_MOVES_PER_LEVEL * LEVEL_NAMES.length; // 45
 
-let state = { blockers: [], placed: {}, selectedId: null, orient: {}, level: 0, movesThisLevel: 0, totalMoves: 0, useOfficialDice: false };
+let state = { blockers: [], placed: {}, selectedId: null, orient: {}, level: 0, movesThisLevel: 0, totalMoves: 0, useOfficialDice: true };
 
 function normalize(shape) {
   const minR = Math.min(...shape.map(c=>c[0]));
@@ -324,11 +324,9 @@ function getShape(piece) {
 }
 
 function init() {
-  PIECES.forEach(p => state.orient[p.id] = state.orient[p.id] || { rot: 0, flip: false });
+  document.getElementById('officialDiceToggle').checked = state.useOfficialDice;
   createBoard();
-  renderPalette();
-  updateOrientButtons();
-  updateStatus(`Paina "Aloita alusta" aloittaaksesi!`);
+  startNewRun();
 }
 
 function createBoard() {
