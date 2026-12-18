@@ -362,11 +362,10 @@ function randomBlockers() {
 }
 
 function generateSolvableBlockers(level) {
-  for (let attempt = 0; attempt < 300; attempt++) {
+  while (true) {
     const blockers = state.useOfficialDice ? rollOfficialDice() : randomBlockers();
     if (isSolvable(blockers, level)) return blockers;
   }
-  return state.useOfficialDice ? rollOfficialDice() : randomBlockers(); // äärimmäisen epätodennäköinen varatie
 }
 
 function getShape(piece) {

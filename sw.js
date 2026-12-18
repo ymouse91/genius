@@ -1,4 +1,4 @@
-const CACHE_NAME = 'genius-square-pwa-v4';
+const CACHE_NAME = 'genius-square-pwa-v5';
 const APP_SHELL = [
   './',
   './index.html',
