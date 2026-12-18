@@ -123,12 +123,28 @@
     #paletteWrap { grid-area: palette; max-width: none; margin: 0; }
     .palette, .palette-row2 { justify-content: flex-start; }
   }
-  @media (max-height: 720px) and (orientation: portrait) {
+  @media (max-height: 770px) and (orientation: portrait) {
+    :root { --cell: clamp(30px, (100svh - 365px) / 6, 12.5vw); }
     body { padding-block: 4px; }
     header { margin-bottom: 0; }
     #status { padding-block: 4px; margin-bottom: 4px; }
     .controls, .board { margin-bottom: 6px; }
-    .controls .btn { padding-inline: 12px; }
+    .controls .btn { padding: 8px; margin: 2px; font-size: 14px; }
+    #status { font-size: 14px; line-height: 1.25; min-height: 0; padding-inline: 6px; }
+    .controls { gap: 3px; }
+    .status-rule { font-size: 12px; }
+  }
+  @media (max-width: 520px) {
+    #help { max-height: 96svh; max-width: 96vw; }
+    #help article { font-size: 15px; padding-inline: 14px; line-height: 1.3; }
+    #help p, #help ol { margin-block: 9px; }
+  }
+  @media (max-width: 350px) {
+    #help p, #help ol { margin-block: 5px; }
+    #help article { font-size: 14px; }
+    .palette, .palette-row2 { gap: 5px; }
+    .piece-card { padding: 4px; }
+    .controls .btn { padding-inline: 4px; }
   }
 </style>
 </head>
@@ -144,17 +160,17 @@
     <button class="help-link" autofocus>Sulje</button>
   </form>
   <article>
-    <p>Täytä kaikki 29 vapaata ruutua yhdeksällä palalla. Harmaat ruudut ovat esteitä.</p>
+    <p>Täytä 29 vapaata ruutua yhdeksällä palalla. Harmaat ruudut ovat esteitä.</p>
     <ol>
-      <li>Valitse pala napauttamalla sitä. Jokainen uusi napautus kääntää valittua palaa 90°.</li>
-      <li>Voit myös kääntää S- ja L-palan peilikuvaksi <strong>Peilaa</strong>-painikkeella.</li>
-      <li>Napauta vapaata ruutua, jonka haluat palan peittävän. Peli etsii siihen sopivan paikan valitussa asennossa.</li>
+      <li>Valitse pala napauttamalla. Napauta uudelleen kiertääksesi sitä 90°.</li>
+      <li><strong>Peilaa</strong> kääntää S- tai L-palan peilikuvaksi.</li>
+      <li>Napauta vapaata ruutua, jonka haluat palan peittävän.</li>
       <li>Poista pala napauttamalla sitä laudalla.</li>
     </ol>
-    <p><strong>Valkoiset pisteet.</strong> Ensimmäisen tason jälkeen pisteillä merkityt palat eivät saa koskettaa toisiaan sivuista. Kulmittain ne saavat koskettaa.</p>
-    <p><strong>Siirrot.</strong> Jokainen onnistunut sijoitus lasketaan siirroksi. Tavoite on 9 siirtoa tasolla ja 45 viidellä tasolla yhteensä.</p>
-    <p><strong>Tyhjennä lauta</strong> palauttaa palat valikoimaan. Esteet ja siirtomäärä säilyvät.</p>
-    <p><strong>Aloita alusta</strong> arpoo uudet esteet ja aloittaa ensimmäisen tason nollasta. Peli käyttää oletuksena virallisia noppia. Jos poistat valinnan, seuraavassa arvonnassa esteet voivat osua mihin tahansa ruutuun.</p>
+    <p><strong>Valkoisilla pisteillä</strong> merkityt palat saavat koskettaa toisiaan vain kulmittain.</p>
+    <p>Jokainen sijoitus on yksi siirto. Tavoite on 9 siirtoa tasoa kohti ja 45 yhteensä.</p>
+    <p><strong>Tyhjennä lauta</strong> poistaa palat. Esteet ja siirtomäärä säilyvät.</p>
+    <p><strong>Aloita alusta</strong> aloittaa uuden pelin. Oletuksena esteet arvotaan virallisilla nopilla. Poista valinta ennen arvontaa, jos haluat sallia esteet missä tahansa ruudussa.</p>
   </article>
 </dialog>
 
